@@ -145,7 +145,7 @@ hl.bind("ALT + CTRL + K", hl.dsp.workspace.move({ monitor = "u" }))
 hl.bind("ALT + CTRL + J", hl.dsp.workspace.move({ monitor = "d" }))
 
 -- ─── Android dev (scrcpy mirror) ───────────────────────────────────────
-hl.bind(mod .. " + ALT + N", hl.dsp.exec_cmd("mirror"))
+hl.bind(mod .. " + ALT + N", hl.dsp.exec_cmd(os.getenv("HOME") .. "/.local/bin/mirror"))
 
 -- ─── Custom scripts ────────────────────────────────────────────────────
 hl.bind(mod .. " + ALT + M", hl.dsp.exec_cmd("noctalia msg panel-toggle baizhu/asus-gpu-mode:gpu-mode-panel")) -- ASUS GPU mode menu
