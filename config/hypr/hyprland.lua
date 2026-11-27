@@ -20,10 +20,11 @@ require("lua.keybinds")
 -- for workspace 3.
 -- require("lua.scrolling")
 
-
 -- For Noctalia Color templates
 local ok, noctalia = pcall(require, "noctalia")
-if ok then noctalia.apply_theme() end
+if ok then
+    noctalia.apply_theme()
+end
 
 -- For Noctalia Color templates
 require("noctalia").apply_theme()

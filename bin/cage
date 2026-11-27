@@ -7,7 +7,8 @@
 #
 # Profiles are the ~/.claude-<name> dirs; "main" is personal and reaches
 # everything but the secrets below. A customer profile is confined to its tree
-# under $CUSTOMERS (matched by name prefix) plus its own config dir.
+# under $CUSTOMERS (matched by name prefix) plus its own config dir, and its
+# notes dir under $VAULT_CUSTOMERS (same match) when there is one.
 
 set -euo pipefail
 
@@ -27,10 +28,12 @@ profile_names() {
 	done
 }
 
+# customer_root <profile> [parent]: the single dir under parent (default
+# $CUSTOMERS) whose name starts with the profile name
 customer_root() {
-	local prof="${1,,}" d base matches=()
-	[[ ${CUSTOMERS-} && -d ${CUSTOMERS-} ]] || return 1
-	for d in "$CUSTOMERS"/*/; do
+	local prof="${1,,}" parent="${2-${CUSTOMERS-}}" d base matches=()
+	[[ $parent && -d $parent ]] || return 1
+	for d in "$parent"/*/; do
 		d="${d%/}"
 		base="${d##*/}"
 		[[ "${base,,}" == "$prof"* ]] && matches+=("$d")
@@ -67,6 +70,15 @@ fi
 
 cfg="$HOME/.claude-$profile"
 [[ -d "$cfg" ]] || die "profile '$profile' has no config dir at $cfg"
+
+# Long-lived token from `claude setup-token`, one per profile; kept out of the
+# public repo. Exported (not --setenv) so it never shows up in bwrap's cmdline.
+tok="$HOME/.config/claude-tokens/$profile"
+if [[ -s $tok ]]; then
+	CLAUDE_CODE_OAUTH_TOKEN="$(<"$tok")"
+	export CLAUDE_CODE_OAUTH_TOKEN
+fi
+unset tok
 
 if [[ ${CAGE_OFF-} ]]; then
 	exec env CLAUDE_CONFIG_DIR="$cfg" "$CLAUDE_BIN" "$@"
@@ -121,7 +133,8 @@ run="${XDG_RUNTIME_DIR:-/run/user/$(id -u)}"
 if [[ $profile == main ]]; then
 	layers=(--bind "$HOME" "$HOME")
 	for d in .ssh .gnupg .aws .local/share/keyrings \
-		.1password .config/1Password .config/BraveSoftware .config/Bitwarden; do
+		.1password .config/1Password .config/BraveSoftware .config/Bitwarden \
+		.config/claude-tokens; do
 		layers+=(--tmpfs "$HOME/$d")
 	done
 
@@ -158,6 +171,12 @@ else
 		--bind-try "$HOME/.config/glab-cli" "$HOME/.config/glab-cli"
 	)
 
+	# Only the customer's own notes dir is bound. $HOME is a tmpfs, so its
+	# siblings (other customers, customers.md) never enter the jail.
+	if notes="$(customer_root "$profile" "${VAULT_CUSTOMERS-}")"; then
+		layers+=(--bind "$notes" "$notes")
+	fi
+
 	workdir="$root"
 	[[ "$PWD" == "$root"* ]] && workdir="$PWD"
 fi
@@ -172,6 +191,13 @@ if [[ ${WAYLAND_DISPLAY-} == /* ]]; then
 elif [[ ${WAYLAND_DISPLAY-} ]]; then
 	layers+=(--ro-bind-try "$run/$WAYLAND_DISPLAY" "$run/$WAYLAND_DISPLAY")
 fi
+
+# Voice input, every profile: every mic goes through PipeWire, so its sockets
+# are enough (no /dev/snd). Native for pw-record, pulse for parecord/libpulse,
+# ALSA rides the pipewire-alsa plugin from /etc and /usr. The same sockets
+# also allow playback and seeing other streams — accepted, like screencopy.
+layers+=(--ro-bind-try "$run/pipewire-0" "$run/pipewire-0")
+layers+=(--ro-bind-try "$run/pulse/native" "$run/pulse/native")
 
 # Browsers can't run in the jail (namespaced PIDs make Chromium treat the host
 # SingletonLock as stale). xdg-open/brave/firefox become a stub writing the URL

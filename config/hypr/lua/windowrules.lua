@@ -5,10 +5,6 @@ hl.window_rule({
 	match = { class = "^(steam.*)$" },
 	workspace = "4",
 })
-hl.window_rule({
-	match = { class = "^(tidal-hifi)$" },
-	workspace = "5 silent",
-})
 
 -- ─── Never steal keyboard focus on launch ─────────────────────────────
 hl.window_rule({
@@ -25,9 +21,8 @@ local function opacity_rule(class, active, inactive)
 	})
 end
 
-opacity_rule("^(com.mitchellh.ghostty)$", 0.8)
+opacity_rule("^(com.mitchellh.ghostty.*)$", 0.8)
 opacity_rule("^(Alacritty)$", 0.8)
-opacity_rule("^(kitty)$", 0.8)
 opacity_rule("^(brave-browser)$", 0.92)
 opacity_rule("^(firefox)$", 0.92)
 opacity_rule("^(bruno)$", 0.90)
@@ -76,8 +71,6 @@ opacity_rule("^(libreoffice-math)$", 0.90)
 opacity_rule("^(libreoffice-base)$", 0.90)
 opacity_rule("^(TuxGuitar)$", 0.80)
 opacity_rule("^(obsidian)$", 0.80)
-opacity_rule("^(ch.proton.bridge-gui)$", 0.90, 0.70)
-opacity_rule("^(tidal-hifi)$", 0.90, 0.70)
 opacity_rule("^(feishin)$", 0.90, 0.70)
 opacity_rule("^(codium)$", 0.80)
 opacity_rule("^(codium-url-handler)$", 0.80)
@@ -85,10 +78,6 @@ opacity_rule("^(org.pulseaudio.pavucontrol)$", 0.80)
 opacity_rule("^(com.saivert.pwvucontrol)$", 0.80)
 
 -- initial_class / initial_title variants
-hl.window_rule({
-	match = { initial_class = "^(tidal-hifi)$" },
-	opacity = "0.70 0.70",
-})
 hl.window_rule({
 	match = { initial_title = "^(Heroic Games Launcher)$" },
 	opacity = "0.70 0.70",
@@ -113,6 +102,25 @@ hl.window_rule({
 	size = "550 1223",
 	move = "100%-570 76",
 	pin = true,
+})
+
+-- ─── Thunderbird calendar reminder: small pinned box ───────────────────
+hl.window_rule({
+	name = "thunderbird-reminder",
+	match = { class = "^(org.mozilla.Thunderbird)$", initial_title = "^(Calendar Reminders)$" },
+	float = true,
+	size = "791 137",
+	center = true,
+	pin = true,
+})
+
+-- ─── KDE portal file picker (open/save dialogs from any app) ───────────
+hl.window_rule({
+	name = "kde-portal-filepicker",
+	match = { class = "^(org.freedesktop.impl.portal.desktop.kde)$" },
+	float = true,
+	size = "1200 750",
+	center = true,
 })
 
 -- ─── Float small utility windows ───────────────────────────────────────
@@ -151,6 +159,14 @@ hl.window_rule({ match = { class = "^(io.elementary.calendar)$" }, float = true 
 hl.window_rule({ match = { class = "^(timeshift-gtk)$" }, float = true })
 
 hl.window_rule({
+	name = "wireguard-gui-float",
+	match = { class = "^(wireguard-gui)$" },
+	float = true,
+	size = "900 650",
+	center = true,
+})
+
+hl.window_rule({
 	name = "dolphin-float",
 	match = { class = "^(org.kde.dolphin)$" },
 	float = true,
@@ -183,15 +199,15 @@ hl.window_rule({
 	suppress_event = "maximize",
 })
 
--- kitty requests maximized on map (fullscreenClient=1) — keep it tiled.
-hl.window_rule({
-	match = { class = "^(kitty)$" },
-	suppress_event = "maximize",
-})
-
 -- LibreOffice requests maximized on map (class changes per module) — keep it tiled.
 hl.window_rule({
 	match = { class = "^(libreoffice-.*)$" },
+	suppress_event = "maximize",
+})
+
+-- Thunderbird remembers sizemode=maximized per window (xulstore) — keep it tiled.
+hl.window_rule({
+	match = { class = "^(org.mozilla.Thunderbird)$" },
 	suppress_event = "maximize",
 })
 

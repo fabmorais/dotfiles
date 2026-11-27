@@ -16,8 +16,20 @@ local function has_output(name, removed)
 	return false
 end
 
+-- Laptop panel refresh follows the charger: 120 Hz on AC, 60 Hz on battery.
+local function on_ac()
+	local f = io.open("/sys/class/power_supply/AC0/online")
+	if not f then
+		return true
+	end
+	local v = f:read("*l")
+	f:close()
+	return v == "1"
+end
+
 local function apply_layout(removed)
 	local lx = has_output("DP-3", removed) and -LAPTOP_W or 0
+	local panel_hz = on_ac() and 120 or 60
 
 	-- laptop panel on iGPU mode
 	hl.monitor({
@@ -30,7 +42,7 @@ local function apply_layout(removed)
 	-- laptop panel (the real active output, regardless of GPU mode)
 	hl.monitor({
 		output = "eDP-2",
-		mode = "2560x1600@120",
+		mode = "2560x1600@" .. panel_hz,
 		position = lx .. "x0",
 		scale = "1.25",
 	})
@@ -53,6 +65,8 @@ local function apply_layout(removed)
 end
 
 apply_layout()
+-- Global so `hyprctl eval 'apply_monitor_layout()'` can re-apply it (Noctalia AC hooks)
+apply_monitor_layout = apply_layout
 hl.on("monitor.added", function()
 	apply_layout()
 end)
