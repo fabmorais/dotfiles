@@ -27,9 +27,25 @@ local function on_ac()
 	return v == "1"
 end
 
+-- Read the lid from ACPI every time instead of tracking it in a global:
+-- a global resets on `hyprctl reload` / startup with the lid already closed,
+-- and can miss the lid-open event across suspend.
+local function lid_closed()
+	local f = io.open("/proc/acpi/button/lid/LID/state")
+	if not f then
+		return false
+	end
+	local v = f:read("*a")
+	f:close()
+	return v:find("closed") ~= nil
+end
+
 local function apply_layout(removed)
-	local lx = has_output("DP-3", removed) and -LAPTOP_W or 0
+	local external = has_output("DP-3", removed)
+	local lx = external and -LAPTOP_W or 0
 	local panel_hz = on_ac() and 120 or 60
+	-- Lid closed + ultrawide connected: panel off (clamshell)
+	local panel_off = lid_closed() and external
 
 	-- laptop panel on iGPU mode
 	hl.monitor({
@@ -37,6 +53,7 @@ local function apply_layout(removed)
 		mode = "2560x1600@60",
 		position = lx .. "x0",
 		scale = "1.25",
+		disabled = panel_off,
 	})
 
 	-- laptop panel (the real active output, regardless of GPU mode)
@@ -45,6 +62,7 @@ local function apply_layout(removed)
 		mode = "2560x1600@" .. panel_hz,
 		position = lx .. "x0",
 		scale = "1.25",
+		disabled = panel_off,
 	})
 
 	-- external ultrawide (right)
@@ -67,10 +85,14 @@ end
 apply_layout()
 -- Global so `hyprctl eval 'apply_monitor_layout()'` can re-apply it (Noctalia AC hooks)
 apply_monitor_layout = apply_layout
+-- Global so keybinds.lua can check for the ultrawide on lid close
+has_monitor_output = has_output
 hl.on("monitor.added", function()
 	apply_layout()
 end)
 hl.on("monitor.removed", function(m)
+	-- Ultrawide unplugged in clamshell: panel comes back, no lock/suspend
+	-- (a lock client dies on the output churn). Noctalia idle locks/suspends.
 	apply_layout(m)
 end)
 

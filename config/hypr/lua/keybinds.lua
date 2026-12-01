@@ -8,8 +8,9 @@ hl.bind(mod .. " + V", hl.dsp.window.float({ action = "toggle" }))
 hl.bind(mod .. " + F", hl.dsp.window.fullscreen({ mode = "maximized", action = "toggle" }))
 hl.bind(mod .. " + SHIFT + F", hl.dsp.window.fullscreen({ mode = "fullscreen", action = "toggle" }))
 hl.bind(mod .. " + Delete", hl.dsp.exec_cmd("uwsm stop")) -- clean session shutdown (uwsm-safe)
--- hyprlock (no screencopy); caelestia:lock crashes on resume
-hl.bind("CTRL + ALT + Q", hl.dsp.exec_cmd("sh -c 'pidof hyprlock || hyprlock --grace 10'"))
+-- Noctalia lock screen (blurred_desktop = false -> no screencopy). Old hyprlock
+-- path: sh -c 'pidof hyprlock || hyprlock --grace 10' (+ hypridle unit).
+hl.bind("CTRL + ALT + Q", hl.dsp.exec_cmd("noctalia msg session lock"))
 hl.bind(mod .. " + Backspace", hl.dsp.exec_cmd("noctalia msg panel-toggle session"))
 hl.bind(mod .. " + D", hl.dsp.window.pseudo())
 hl.bind(mod .. " + R", hl.dsp.layout("togglesplit"))
@@ -50,12 +51,7 @@ hl.bind(mod .. " + SPACE", hl.dsp.exec_cmd("1password --quick-access"))
 hl.bind(mod .. " + SHIFT + SPACE", hl.dsp.exec_cmd("$HOME/.local/bin/chaves --action type")) -- pick secret, type into focused window
 hl.bind("Super_L", hl.dsp.exec_cmd("noctalia msg panel-toggle launcher"), { release = true }) -- 0.57+: release-only, skipped when Super is part of a combo
 hl.bind(mod .. " + Z", hl.dsp.exec_cmd("$HOME/.local/bin/pin-toggle"))
-hl.bind(
-	mod .. " + X",
-	hl.dsp.exec_cmd(
-		[[sh -c 'if pgrep -x hypridle >/dev/null; then noctalia msg caffeine-enable; pkill -x hypridle; else noctalia msg caffeine-disable; setsid -f hypridle >/dev/null 2>&1; fi']]
-	)
-)
+hl.bind(mod .. " + X", hl.dsp.exec_cmd("noctalia msg caffeine-toggle")) -- idle inhibitor on/off
 hl.bind("CTRL + ALT + Delete", hl.dsp.exec_cmd("uwsm stop")) -- nuclear: drop to SDDM
 hl.bind(mod .. " + U", hl.dsp.exec_cmd("noctalia msg wallpaper-random"))
 hl.bind(mod .. " + I", hl.dsp.exec_cmd("noctalia msg settings-toggle"))
@@ -162,15 +158,20 @@ hl.bind("XF86MonBrightnessUp", hl.dsp.exec_cmd("noctalia msg brightness-up"), { 
 hl.bind("XF86MonBrightnessDown", hl.dsp.exec_cmd("noctalia msg brightness-down"), { repeating = true })
 
 -- ─── Hardware events (lid + monitor hotplug) ───────────────────────────
-hl.bind("switch:on:Lid Switch", hl.dsp.exec_cmd("systemctl suspend"), { locked = true })
--- Native Lua actions: `hyprctl keyword` is a silent no-op with the Lua
--- config parser, so the old exec_cmd versions did nothing.
--- Re-enabling with disabled = false picks up the settings from monitors.lua.
-hl.bind("switch:on:DP-3", function()
-	hl.monitor({ output = "eDP-1", disabled = true })
+-- Lid: clamshell with the ultrawide connected, suspend otherwise.
+-- apply_monitor_layout() reads the lid state from ACPI itself, so the panel
+-- stays off across DP-3 hotplug / AC changes / reloads. Monitor hotplug is
+-- handled by the monitor.added/removed hooks in monitors.lua (`switch:` only
+-- matches input switch devices, never outputs).
+hl.bind("switch:on:Lid Switch", function()
+	if has_monitor_output("DP-3") then
+		apply_monitor_layout()
+	else
+		hl.exec_cmd("noctalia msg session lock-and-suspend")
+	end
 end, { locked = true })
-hl.bind("switch:off:DP-3", function()
-	hl.monitor({ output = "eDP-1", disabled = false })
+hl.bind("switch:off:Lid Switch", function()
+	apply_monitor_layout()
 end, { locked = true })
 
 -- ─── Screen capture ────────────────────────────────────────────────────
