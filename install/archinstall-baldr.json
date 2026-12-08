@@ -1,0 +1,36 @@
+{
+  "archinstall-language": "English",
+  "audio_config": {
+    "audio": "pipewire"
+  },
+  "bootloader_config": {
+    "bootloader": "Grub",
+    "uki": false,
+    "removable": false
+  },
+  "hostname": "Baldr",
+  "kernels": [
+    "linux",
+    "linux-lts"
+  ],
+  "locale_config": {
+    "kb_layout": "us",
+    "sys_enc": "UTF-8",
+    "sys_lang": "en_US"
+  },
+  "network_config": {
+    "type": "nm"
+  },
+  "ntp": true,
+  "packages": [
+    "base-devel",
+    "git",
+    "neovim",
+    "openssh"
+  ],
+  "swap": {
+    "enabled": true,
+    "algorithm": "zstd"
+  },
+  "script": "guided"
+}

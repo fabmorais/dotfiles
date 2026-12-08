@@ -1,0 +1,3 @@
+# Baldr only: desktop, Intel i7-11700F + RX 9070 XT
+intel-ucode
+lm_sensors
