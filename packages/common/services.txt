@@ -1,0 +1,19 @@
+# System units enabled on every host. Enable only, no --now (sddm would grab the TTY).
+# %u is replaced by the current user.
+NetworkManager.service
+apparmor.service
+bluetooth.service
+cronie.service
+cups.socket
+docker.service
+fstrim.timer
+libvirtd.socket
+opensnitchd.service
+power-profiles-daemon.service
+reflector.timer
+sddm.service
+sshd.service
+syncthing@%u.service
+systemd-oomd.service
+systemd-resolved.service
+systemd-timesyncd.service

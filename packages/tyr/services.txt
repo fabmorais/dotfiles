@@ -1,0 +1,6 @@
+# Tyr only (G14 laptop)
+cpupower.service
+powertop.service
+supergfxd.service
+switcheroo-control.service
+tailscaled.service

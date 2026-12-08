@@ -1,5 +1,17 @@
 -- Monitor layout and workspace pinning — sourced from hyprland.lua
 
+-- Per-host layout: other hosts load lua/hosts/<host>.lua; the rest of this
+-- file is Tyr (G14 laptop: panel + ultrawide over DP-3/HDMI, lid, AC).
+local hostfile = io.open("/etc/hostname")
+local host = hostfile and hostfile:read("*l"):lower() or "tyr"
+if hostfile then
+	hostfile:close()
+end
+if host ~= "tyr" then
+	require("lua.hosts." .. host)
+	return
+end
+
 -- Layout is dynamic: Wine/Proton treats the output at 0x0 as the primary
 -- monitor, so when the ultrawide (DP-3) is connected it owns the origin and
 -- the laptop panel sits at negative X (physical layout unchanged: laptop

@@ -1,0 +1,9 @@
+# Tyr only: work / cloud tooling
+1password-beta
+1password-cli
+google-cloud-cli-component-gke-gcloud-auth-plugin
+grpcurl-bin
+helmfile-bin
+k6
+linkerd-edge-bin
+terraform-docs-bin
