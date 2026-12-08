@@ -164,7 +164,7 @@ hl.bind("XF86MonBrightnessDown", hl.dsp.exec_cmd("noctalia msg brightness-down")
 -- handled by the monitor.added/removed hooks in monitors.lua (`switch:` only
 -- matches input switch devices, never outputs).
 hl.bind("switch:on:Lid Switch", function()
-	if has_monitor_output("DP-3") then
+	if has_external_output() then
 		apply_monitor_layout()
 	else
 		hl.exec_cmd("noctalia msg session lock-and-suspend")

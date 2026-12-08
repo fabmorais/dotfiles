@@ -40,8 +40,38 @@ local function lid_closed()
 	return v:find("closed") ~= nil
 end
 
+-- The ultrawide comes in over DP-3 (USB-C) or HDMI-A-1 (G14 HDMI, wired to the
+-- dGPU). DP-3 wins if both are present.
+local EXTERNALS = { "DP-3", "HDMI-A-1" }
+
+local function external_output(removed)
+	for _, name in ipairs(EXTERNALS) do
+		if has_output(name, removed) then
+			return name
+		end
+	end
+	return nil
+end
+
+-- Workspaces 1-4 follow whichever output the ultrawide is on. Re-declared on
+-- every layout change: a static rule per output breaks (the absent one wins).
+local function pin_workspaces(ext)
+	for ws = 1, 4 do
+		hl.workspace_rule({ workspace = tostring(ws), monitor = ext, default = ws == 1 })
+	end
+end
+
+-- Rules only apply to new workspaces: pull already-open 1-4 onto the ultrawide
+-- when it shows up (they were parked on the laptop panel while it was absent).
+local function move_workspaces(ext)
+	for ws = 1, 4 do
+		pcall(hl.dispatch, hl.dsp.workspace.move({ workspace = tostring(ws), monitor = ext }))
+	end
+end
+
 local function apply_layout(removed)
-	local external = has_output("DP-3", removed)
+	local ext = external_output(removed)
+	local external = ext ~= nil
 	local lx = external and -LAPTOP_W or 0
 	local panel_hz = on_ac() and 120 or 60
 	-- Lid closed + ultrawide connected: panel off (clamshell)
@@ -73,22 +103,32 @@ local function apply_layout(removed)
 		scale = "1",
 	})
 
-	-- projector above laptop
+	-- same ultrawide over HDMI (HDMI 2.0b on the G14 tops out at 100 Hz here).
+	-- If DP-3 is also connected, sit to its right instead of fighting for 0x0.
 	hl.monitor({
 		output = "HDMI-A-1",
-		mode = "1920x1080@60",
-		position = (lx + 960) .. "x-1080",
+		mode = "3440x1440@100",
+		position = (ext == "HDMI-A-1") and "0x0" or "3440x0",
 		scale = "1",
 	})
+
+	pin_workspaces(ext or "DP-3")
 end
 
 apply_layout()
 -- Global so `hyprctl eval 'apply_monitor_layout()'` can re-apply it (Noctalia AC hooks)
 apply_monitor_layout = apply_layout
--- Global so keybinds.lua can check for the ultrawide on lid close
+-- Globals so keybinds.lua can check for the ultrawide on lid close
 has_monitor_output = has_output
+has_external_output = function()
+	return external_output() ~= nil
+end
 hl.on("monitor.added", function()
 	apply_layout()
+	local ext = external_output()
+	if ext then
+		move_workspaces(ext)
+	end
 end)
 hl.on("monitor.removed", function(m)
 	-- Ultrawide unplugged in clamshell: panel comes back, no lock/suspend
@@ -96,11 +136,7 @@ hl.on("monitor.removed", function(m)
 	apply_layout(m)
 end)
 
--- Workspace → monitor pinning
-hl.workspace_rule({ workspace = "1", monitor = "DP-3", default = true })
-hl.workspace_rule({ workspace = "2", monitor = "DP-3" })
-hl.workspace_rule({ workspace = "3", monitor = "DP-3" })
-hl.workspace_rule({ workspace = "4", monitor = "DP-3" })
+-- Workspace → monitor pinning: ws 1-4 are set by pin_workspaces() in apply_layout().
 -- ws 5 lives on the laptop panel. Single name-based rule: two rules broke
 -- (the absent one wins -> fallback to DP-3) and `desc:` doesn't work in
 -- workspace rules under the Lua parser. eDP-2 = dGPU (current/normal mode).
