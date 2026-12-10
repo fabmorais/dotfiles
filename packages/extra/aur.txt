@@ -1,13 +1,8 @@
-# Every host. Built from the AUR with yay.
-
+# Module extra: everything else (KDE apps, office, chat, printing, misc).
+# Built from the AUR with yay.
 birdtray-hyprland
 bisq-desktop
-bruno-bin
-catppuccin-gtk-theme-mocha
-darkly-bin
-ente-auth-bin
 filen-desktop-bin
-gnu-netcat
 lmstudio-bin
 localsend-bin
 obsidian-bin
@@ -16,9 +11,6 @@ oniux
 pam-gnupg
 pokego-bin
 python-lyricsgenius
-qtengine
 sparrow-wallet
 sptlrx-bin
-sunshine-bin
-vk-hdr-layer-kwin6-git
 wireguard-gui-bin

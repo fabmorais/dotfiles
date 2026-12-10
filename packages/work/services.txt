@@ -1,0 +1,4 @@
+# Module work: dev, containers/VMs, cloud and Kubernetes tooling.
+# System units. Enable only, no --now (sddm would grab the TTY). %u = current user.
+docker.service
+libvirtd.socket

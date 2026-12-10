@@ -1,13 +1,10 @@
-# System units enabled on every host. Enable only, no --now (sddm would grab the TTY).
-# %u is replaced by the current user.
-NetworkManager.service
+# Module base (always installed): what the desktop needs to run.
+# System units. Enable only, no --now (sddm would grab the TTY). %u = current user.
 apparmor.service
 bluetooth.service
 cronie.service
-cups.socket
-docker.service
 fstrim.timer
-libvirtd.socket
+NetworkManager.service
 opensnitchd.service
 power-profiles-daemon.service
 reflector.timer

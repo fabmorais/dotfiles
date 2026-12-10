@@ -11,6 +11,7 @@ hl.bind(mod .. " + Delete", hl.dsp.exec_cmd("uwsm stop")) -- clean session shutd
 -- Noctalia lock screen (blurred_desktop = false -> no screencopy). Old hyprlock
 -- path: sh -c 'pidof hyprlock || hyprlock --grace 10' (+ hypridle unit).
 hl.bind("CTRL + ALT + Q", hl.dsp.exec_cmd("noctalia msg session lock"))
+hl.bind("XF86Launch8", hl.dsp.exec_cmd("noctalia msg session lock")) -- F17 (xkb maps F17 to XF86Launch8)
 hl.bind(mod .. " + Backspace", hl.dsp.exec_cmd("noctalia msg panel-toggle session"))
 hl.bind(mod .. " + D", hl.dsp.window.pseudo())
 hl.bind(mod .. " + R", hl.dsp.layout("togglesplit"))

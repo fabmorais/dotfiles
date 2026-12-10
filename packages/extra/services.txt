@@ -1,0 +1,3 @@
+# Module extra: everything else (KDE apps, office, chat, printing, misc).
+# System units. Enable only, no --now (sddm would grab the TTY). %u = current user.
+cups.socket

@@ -7,8 +7,12 @@ Two layers:
    user are left out on purpose: you pick them in the menu, so a saved config
    can never wipe the wrong disk.
 2. **`./setup install`** does the rest: repos (multilib, chaotic-aur, host
-   extras), packages (`packages/common` + `packages/<host>`), services,
-   dotfiles and system tweaks (`hosts/common`, `hosts/<host>`).
+   extras), packages, services, dotfiles and system tweaks (`hosts/common`,
+   `hosts/<host>`). Packages come in modules: `base` (always, includes a
+   minimal Plasma session as failover), `gaming`, `work`, `extra`, plus the
+   host's own hardware list. It asks for the host and the modules, defaulting
+   to `packages/<host>/profile`. Re-running is safe: installed packages and
+   enabled services are skipped.
 
 ## Baldr
 
