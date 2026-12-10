@@ -1,0 +1,4 @@
+# Module gaming: Steam, Wine/Proton tooling, emulators, streaming.
+# Built from the AUR with yay.
+sunshine-bin
+vk-hdr-layer-kwin6-git

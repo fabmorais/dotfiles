@@ -1,0 +1,8 @@
+# Module base (always installed): what the desktop needs to run.
+# Built from the AUR with yay.
+1password-beta
+1password-cli
+catppuccin-gtk-theme-mocha
+darkly-bin
+ente-auth-bin
+qtengine

@@ -1,0 +1,14 @@
+# Module gaming: Steam, Wine/Proton tooling, emulators, streaming.
+# Flathub apps.
+app.xemu.xemu
+com.heroicgameslauncher.hgl
+com.moonlight_stream.Moonlight
+com.supermodel3.Supermodel
+com.usebottles.bottles
+com.valvesoftware.SteamLink
+io.github.shiiion.primehack
+net.kuribo64.melonDS
+org.DolphinEmu.dolphin-emu
+org.libretro.RetroArch
+org.ppsspp.PPSSPP
+org.scummvm.ScummVM

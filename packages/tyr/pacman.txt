@@ -14,23 +14,3 @@ powertop
 rog-control-center
 supergfxctl
 switcheroo-control
-
-# Tyr only: work / cloud tooling (Baldr stays personal)
-ansible-core
-ansible-lint
-argocd
-aws-cli-v2
-glab
-google-cloud-cli
-helm
-k9s
-kubectl
-kubectx
-mongodb-compass
-mongosh
-opentofu
-postgresql
-pulumi
-sops
-terraform
-trivy

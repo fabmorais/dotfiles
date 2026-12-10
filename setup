@@ -6,8 +6,14 @@
 #   ./setup update    git pull + install + sync nvim plugins.
 #   ./setup help      Show this message.
 #
-# Per-host layout (host = lowercase /etc/hostname, override with SETUP_HOST=):
-#   packages/common/*.txt + packages/<host>/*.txt   pacman, aur, flatpak, services
+# Packages come in modules: packages/<module>/{pacman,aur,flatpak,services}.txt
+#   base      always installed: what the desktop needs to run
+#   gaming    Steam, Wine/Proton tooling, emulators, streaming
+#   work      dev, containers/VMs, cloud and Kubernetes tooling
+#   extra     everything else
+# A host is a packages/<host>/ dir with a `profile` file (its default modules) plus
+# its own hardware lists. `install` asks for the host and modules when run in a
+# terminal; SETUP_HOST= and SETUP_MODULES="gaming work" skip the questions.
 #   hosts/<host>/repos.sh                           extra pacman repos (before packages)
 #   hosts/common/post.sh + hosts/<host>/post.sh     system tweaks (after dotfiles)
 #
@@ -21,6 +27,7 @@ DOTFILES="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
 PRIVATE="${DOTFILES_PRIVATE:-$HOME/.dotfiles-private}"
 NVIM_REPO="https://github.com/fabmorais/nvim.git"
 HOST="${SETUP_HOST:-$(tr '[:upper:]' '[:lower:]' </etc/hostname)}"
+MODULES="base" # set by choose_setup
 
 CHAOTIC_KEY=3056513887B78AEB
 CHAOTIC_CDN=https://cdn-mirror.chaotic.cx/chaotic-aur
@@ -38,15 +45,76 @@ Subcommands:
   update    git pull --ff-only, then install, then sync nvim plugins.
   help      This message.
 
-Host: $HOST (override with SETUP_HOST=<name>)
+Hosts:   $(known_hosts | tr '\n' ' ')(SETUP_HOST=<name>)
+Modules: base (always) + $(known_modules | tr '\n' ' ')(SETUP_MODULES="<m> <m>")
 EOF
 }
 
-# Existing list files for $1 (e.g. pacman.txt): common, then this host; public, then private
+# Hosts = packages/<dir> with a profile file; modules = the other dirs
+known_hosts() {
+    local d
+    for d in "$DOTFILES"/packages/*/; do
+        if [[ -f "$d/profile" ]]; then basename "$d"; fi
+    done
+}
+
+known_modules() {
+    local d lists
+    for d in "$DOTFILES"/packages/*/; do
+        lists=("$d"*.txt)
+        d=$(basename "$d")
+        if [[ $d != base && -e ${lists[0]} && ! -f "$DOTFILES/packages/$d/profile" ]]; then
+            echo "$d"
+        fi
+    done
+}
+
+# Pick HOST and MODULES: env vars win, else ask (in a terminal), else host defaults
+choose_setup() {
+    local hosts i ans defaults
+    if [[ -z "${SETUP_HOST:-}" && -t 0 ]]; then
+        mapfile -t hosts < <(known_hosts)
+        echo "Hosts:"
+        for i in "${!hosts[@]}"; do printf '  %d) %s\n' $((i + 1)) "${hosts[i]}"; done
+        read -rp "Host [$HOST]: " ans
+        if [[ $ans =~ ^[0-9]+$ ]] && ((ans >= 1 && ans <= ${#hosts[@]})); then
+            HOST=${hosts[ans - 1]}
+        elif [[ -n $ans ]]; then
+            HOST=${ans,,}
+        fi
+    fi
+
+    defaults=""
+    if [[ -f "$DOTFILES/packages/$HOST/profile" ]]; then
+        defaults=$(read_list "$DOTFILES/packages/$HOST/profile" | xargs)
+    fi
+    if [[ -n "${SETUP_MODULES+x}" ]]; then
+        ans=$SETUP_MODULES
+    elif [[ -t 0 ]]; then
+        echo "Modules: base (always) + $(known_modules | xargs)"
+        read -rp "Modules [$defaults]: " ans
+        ans=${ans:-$defaults}
+    else
+        ans=$defaults
+    fi
+
+    MODULES="base"
+    for i in $ans; do
+        if [[ $i == base ]]; then continue; fi
+        if [[ " $(known_modules | xargs) " != *" $i "* ]]; then
+            echo "Unknown module: $i" >&2
+            exit 1
+        fi
+        MODULES+=" $i"
+    done
+}
+
+# Existing list files for $1 (e.g. pacman.txt): modules, then this host; public, then private
 list_files() {
-    local root f
+    local root m f
     for root in "$DOTFILES" "$PRIVATE"; do
-        for f in "$root/packages/common/$1" "$root/packages/$HOST/$1"; do
+        for m in $MODULES "$HOST"; do
+            f="$root/packages/$m/$1"
             if [[ -f "$f" ]]; then printf '%s\n' "$f"; fi
         done
     done
@@ -182,7 +250,8 @@ cmd_install() {
         echo "Run as a regular user, not root." >&2
         exit 1
     fi
-    echo "Host: $HOST"
+    choose_setup
+    echo "Host: $HOST  Modules: $MODULES"
     mkdir -p "$HOME/.config" "$HOME/.local/bin"
 
     # 2. Repos, packages, services

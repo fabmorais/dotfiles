@@ -9,7 +9,7 @@ if [[ -f /etc/default/grub ]] && ! grep -q 'zswap.enabled=0' /etc/default/grub; 
     sudo grub-mkconfig -o /boot/grub/grub.cfg
 fi
 
-# docker without sudo (takes effect on next login)
-if ! id -nG "$USER" | grep -qw docker; then
+# docker without sudo (takes effect on next login). Docker comes with the work module.
+if getent group docker >/dev/null && ! id -nG "$USER" | grep -qw docker; then
     sudo usermod -aG docker "$USER"
 fi

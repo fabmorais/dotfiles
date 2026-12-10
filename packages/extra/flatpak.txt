@@ -1,0 +1,16 @@
+# Module extra: everything else (KDE apps, office, chat, printing, misc).
+# Flathub apps.
+app.comaps.comaps
+ar.com.tuxguitar.TuxGuitar
+com.poweriso.PowerISO
+com.rtosta.zapzap
+com.stremio.Stremio
+io.freetubeapp.FreeTube
+io.github.tobagin.scramble
+io.gitlab.news_flash.NewsFlash
+org.ferdium.Ferdium
+org.gnome.clocks
+org.gnome.NetworkDisplays
+org.gnome.SimpleScan
+org.qbittorrent.qBittorrent
+org.telegram.desktop

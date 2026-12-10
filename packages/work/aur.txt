@@ -1,0 +1,10 @@
+# Module work: dev, containers/VMs, cloud and Kubernetes tooling.
+# Built from the AUR with yay.
+bruno-bin
+gnu-netcat
+google-cloud-cli-component-gke-gcloud-auth-plugin
+grpcurl-bin
+helmfile-bin
+k6
+linkerd-edge-bin
+terraform-docs-bin
