@@ -1,0 +1,41 @@
+# User templates (dotfile-managed). Revert: delete a block here; the previous
+# caelestia palette is kept at ~/.tmux/conf/themes/current_theme.conf.bak-caelestia
+
+[theme.templates.user.tmux_palette]
+input_path = "$XDG_CONFIG_HOME/noctalia/templates/tmux-palette.conf"
+output_path = "~/.tmux/conf/themes/current_theme.conf"
+post_hook = "tmux source-file ~/.tmux.conf 2>/dev/null || true"
+
+# Replaces the builtin starship template (keep it unchecked in Settings → Templates):
+# it fills mauve/peach from ANSI colors, so Catppuccin came out pink.
+# Revert: delete this block, re-enable builtin Starship, or restore ~/.config/starship.toml.bak-prenoctalia
+[theme.templates.user.starship_palette]
+input_path = "$XDG_CONFIG_HOME/noctalia/templates/starship.toml"
+output_path = "$XDG_CONFIG_HOME/starship.toml"
+
+# hyprlock palette — hyprlock.conf sources the output. Revert: delete this block and
+# restore the 7 color lines in hyprlock.conf (git).
+[theme.templates.user.hyprlock_colors]
+input_path = "$XDG_CONFIG_HOME/noctalia/templates/hyprlock-colors.conf"
+output_path = "$XDG_CONFIG_HOME/hypr/hyprlock-colors.conf"
+
+# ASUS keyboard RGB follows the palette accent (replaces scheme-sync-keyboard)
+[theme.templates.user.keyboard_rgb]
+input_path = "$XDG_CONFIG_HOME/noctalia/templates/keyboard-color"
+output_path = "~/.cache/noctalia/keyboard-color"
+post_hook = "sh -c 'asusctl aura effect static -c \"$(tr -d \"[:space:]\" < ~/.cache/noctalia/keyboard-color)\"'"
+
+# SDDM login theme (custom caelestia-fab theme; theme.conf + assets/ are fab-owned).
+# Replaces scheme-sync-sddm. Revert: delete this block; backup in
+# ~/.local/state/noctalia/sddm-theme.conf.bak-caelestia
+[theme.templates.user.sddm_theme]
+input_path = "$XDG_CONFIG_HOME/noctalia/templates/sddm-theme.conf"
+output_path = "/usr/share/sddm/themes/caelestia-fab/theme.conf"
+
+# Qt/Dolphin via qtengine: reuse Noctalia's KColorScheme input, but write only the
+# .colors file qtengine reads (the builtin KColorScheme template also rewrites
+# kdeglobals, which would leak into the KDE Plasma session). Revert: delete this
+# block and restore ~/.config/qtengine/config.json.bak-caelestia
+[theme.templates.user.qtengine_colors]
+input_path = "/usr/share/noctalia/assets/templates/kde/kcolorscheme.colors"
+output_path = "$XDG_CONFIG_HOME/qtengine/noctalia.colors"

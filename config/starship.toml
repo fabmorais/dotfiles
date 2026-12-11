@@ -1,5 +1,5 @@
+palette = "noctalia"
 # Use the color palette
-palette = "dracula"
 
 format = """
 $os \
@@ -31,7 +31,7 @@ symbol = " "
 
 [os]
 disabled = false
-style = "bold purple"
+style = "bold mauve"
 
 [os.symbols]
 Windows = "󰍲"
@@ -57,12 +57,12 @@ RedHatEnterprise = "󱄛"
 [username]
 show_always = true
 format = '\[[$user]($style)'
-style_user = "bold purple"
-style_root = "bold orange"
+style_user = "bold mauve"
+style_root = "bold peach"
 
 [hostname]
 ssh_only = false
-format = '[$ssh_symbol](bold blue)[$hostname](bold purple) '
+format = '[$ssh_symbol](bold blue)[$hostname](bold mauve) '
 disabled = false
 
 [directory]
@@ -135,7 +135,8 @@ format = '[ $symbol($version)]($style)'
 [python]
 symbol = " "
 # symbol = "🐍 "
-format = '[ $symbol($version)]($style)'
+# format = '[ $symbol($version)]($style)'
+format = '[$symbol($version) $virtualenv]($style)'
 
 [rust]
 symbol = " "
@@ -161,176 +162,202 @@ format = '[ $symbol ($version) ]($style)'
 symbol = " "
 format = '[$symbol ($version) ]($style)'
 
-# Colors Section
-[palettes.dracula]
-background = "#282a36"
-current_line = "#44475a"
-foreground = "#f8f8f2"
-comment = "#6272a4"
-cyan = "#8be9fd"
-green = "#50fa7b"
-orange = "#ffb86c"
-pink = "#ff79c6"
-purple = "#bd93f9"
-red = "#ff5555"
-yellow = "#f1fa8c"
 
-# normal
-[palettes.gruvbox_dark]
-background = "#282828"
-current_line = "#3c3836"
-foreground = "#ebdbb2"
-comment = "#928374"
-cyan = "#8ec07c"
-green = '#98971a'
-orange = '#d65d0e'
-pink = "#d3869b"
-purple = '#b16286'
-red = '#cc241d'
-yellow = '#d79921'
-aqua = '#689d6a'
-blue = '#458588'
-white = '#a89984'
 
-# brigther
-# [palettes.gruvbox_dark]
-# background = "#282828"
-# current_line = "#3c3836"
-# foreground = "#ebdbb2"
-# comment = "#928374"
-# cyan = "#8ec07c"
-# green = "#b8bb26"
-# orange = "#fe8019"
-# pink = "#d3869b"
-# purple = "#b16286"
-# red = "#fb4934"
-# yellow = "#fabd2f"
 
-[palettes.catppuccin_macchiato]
-background = "#24273A"
-current_line = "#494D64"
-foreground = "#CAD3F5"
-comment = "#5B6078"
-cyan = "#8BD5CA"
-green = "#A6DA95"
-orange = "#F5A97F"
-pink = "#F5BDE6"
-purple = "#C6A0F6"
-red = "#ED8796"
-yellow = "#EED49F"
 
-[palettes.catppuccin_frappe]
-background = "#303446"
-current_line = "#51576D"
-foreground = "#F2D5CF"
-comment = "#6C6F85"
-cyan = "#81C8BE"
-green = "#A6D189"
-orange = "#E78284"
-pink = "#F4B8E4"
-purple = "#CA9EE6"
-red = "#E78284"
-yellow = "#E5C890"
 
-[palettes.catppuccin_latte]
-background = "#EFF1F5"
-current_line = "#E6E9EF"
-foreground = "#4C4F69"
-cyan = "#179299"
-green = "#40A02B"
-orange = "#FE640B"
-pink = "#EA76CB"
-purple = "#8839EF"
-red = "#D20F39"
-yellow = "#DF8E1D"
 
-[palettes.catppuccin_mocha]
-background = "#1E1E2E"
-current_line = "#313244"
-foreground = "#CDD6F4"
-comment = "#6C7086"
-cyan = "#89DCEB"
-green = "#A6E3A1"
-orange = "#FAB387"
-pink = "#F5C2E7"
-purple = "#CBA6F7"
-red = "#F38BA8"
-yellow = "#F9E2AF"
 
-[palettes.cyberpunk]
-background = "#2E2E2E"
-current_line = "#3A3A3A"
-foreground = "#E8E8E8"
-comment = "#B8B8B8"
-cyan = "#00FFFF"
-green = "#00FF00"
-orange = "#FF8000"
-pink = "#FF00FF"
-purple = "#8000FF"
-red = "#FF0000"
-yellow = "#FFFF00"
 
-[palettes.tokyo_night]
-background = "#1A1B26"
-current_line = "#444B6A"
-foreground = "#C0CAF5"
-comment = "#565F89"
-cyan = "#7DCFFF"
-green = "#9ECE6A"
-orange = "#FF9E64"
-pink = "#FF75A0"
-purple = "#9D7CD8"
-red = "#F7768E"
-yellow = "#E0AF68"
 
-[palettes.nordic]
-background = "#2E3440"
-current_line = "#3B4252"
-foreground = "#D8DEE9"
-comment = "#4C566A"
-cyan = "#88C0D0"
-green = "#A3BE8C"
-orange = "#D08770"
-pink = "#B48EAD"
-purple = "#B48EAD"
-red = "#BF616A"
-yellow = "#EBCB8B"
 
-[palettes.one_dark]
-background = "#282C34"
-current_line = "#3E4451"
-foreground = "#ABB2BF"
-comment = "#5C6370"
-cyan = "#56B6C2"
-green = "#98C379"
-orange = "#D19A66"
-pink = "#C678DD"
-purple = "#C678DD"
-red = "#E06C75"
-yellow = "#E5C07B"
 
-[palettes.rose_pine]
-background = "#191724"
-current_line = "#1F1D2E"
-foreground = "#E0DEF4"
-comment = "#6E6A86"
-cyan = "#9CCFD8"
-green = "#ABE9B3"
-orange = "#F6C177"
-pink = "#EBBCBA"
-purple = "#C4A7E7"
-red = "#EB6F92"
-yellow = "#F6C177"
 
-[palettes.hardhacker]
-background = "#1C1E26"
-current_line = "#232530"
-foreground = "#E0E6F0"
-comment = "#6272A4"
-cyan = "#8BE9FD"
-green = "#50FA7B"
-orange = "#FFB86C"
-pink = "#FF79C6"
-purple = "#BD93F9"
-red = "#FF5555"
-yellow = "#F1FA8C"
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+[palettes.dynamic]
+background = "#131317"
+current_line = "#2a292e"
+foreground = "#e5e1e7"
+comment = "#918f9a"
+cyan = "#d3dfff"
+green = "#c8e3ff"
+orange = "#e0c2f9"
+pink = "#e2d7ff"
+purple = "#bfb8ff"
+red = "#c1a5fd"
+yellow = "#ffecf3"
+aqua = "#d0daff"
+blue = "#b0b8ff"
+white = "#e5e1e7"
+
+# Generated by Noctalia (user template starship_palette) — do not edit ~/.config/starship.toml,
+# edit ~/.config/noctalia/templates/starship.toml instead.
+# Accents come from the theme roles (primary/secondary) so they stay true to every
+# palette (Catppuccin mauve/peach, Gruvbox, Dracula...); the rest are terminal ANSI colors.
+[palettes.noctalia]
+mauve     = "#cba6f7"
+purple    = "#cba6f7"
+lavender  = "#cba6f7"
+peach     = "#b4befe"
+orange    = "#b4befe"
+blue      = "#89b4fa"
+red       = "#f38ba8"
+green     = "#a6e3a1"
+yellow    = "#f9e2af"
+cyan      = "#94e2d5"
+teal      = "#94e2d5"
+magenta   = "#f5c2e7"
+pink      = "#f5c2e7"
+white     = "#cdd6f4"
+black     = "#45475a"
+text      = "#cdd6f4"
+subtext0  = "#a6adc8"
+overlay0  = "#6c7086"
