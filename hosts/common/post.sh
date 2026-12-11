@@ -13,3 +13,17 @@ fi
 if getent group docker >/dev/null && ! id -nG "$USER" | grep -qw docker; then
     sudo usermod -aG docker "$USER"
 fi
+
+# SDDM theme (sddm-custom). Main.qml/metadata from the repo; theme.conf is regenerated
+# by Noctalia's sddm_theme template, so it's only seeded. The theme dir is user-owned so
+# Noctalia can write theme.conf and the wallpaper hook can copy assets/background.jpg.
+DOTFILES="$(cd "$(dirname "${BASH_SOURCE[0]}")/../.." && pwd)"
+THEME=/usr/share/sddm/themes/sddm-custom
+sudo install -d -o "$USER" -g "$USER" "$THEME" "$THEME/assets"
+install -m 644 "$DOTFILES/sddm/sddm-custom/Main.qml" "$DOTFILES/sddm/sddm-custom/metadata.desktop" "$THEME/"
+if [[ ! -e "$THEME/theme.conf" ]]; then
+    install -m 644 "$DOTFILES/sddm/sddm-custom/theme.conf" "$THEME/theme.conf"
+fi
+if ! cmp -s "$DOTFILES/sddm/theme.conf" /etc/sddm.conf.d/theme.conf; then
+    sudo install -D -m 644 "$DOTFILES/sddm/theme.conf" /etc/sddm.conf.d/theme.conf
+fi

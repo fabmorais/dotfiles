@@ -25,12 +25,12 @@ input_path = "$XDG_CONFIG_HOME/noctalia/templates/keyboard-color"
 output_path = "~/.cache/noctalia/keyboard-color"
 post_hook = "sh -c 'asusctl aura effect static -c \"$(tr -d \"[:space:]\" < ~/.cache/noctalia/keyboard-color)\"'"
 
-# SDDM login theme (custom caelestia-fab theme; theme.conf + assets/ are fab-owned).
+# SDDM login theme (custom theme; theme.conf + assets/ are fab-owned).
 # Replaces scheme-sync-sddm. Revert: delete this block; backup in
 # ~/.local/state/noctalia/sddm-theme.conf.bak-caelestia
 [theme.templates.user.sddm_theme]
 input_path = "$XDG_CONFIG_HOME/noctalia/templates/sddm-theme.conf"
-output_path = "/usr/share/sddm/themes/caelestia-fab/theme.conf"
+output_path = "/usr/share/sddm/themes/sddm-custom/theme.conf"
 
 # Qt/Dolphin via qtengine: reuse Noctalia's KColorScheme input, but write only the
 # .colors file qtengine reads (the builtin KColorScheme template also rewrites

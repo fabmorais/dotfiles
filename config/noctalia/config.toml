@@ -187,7 +187,7 @@ started = [ "sh -c 'rm -f \"$XDG_RUNTIME_DIR/noctalia-locked\"'" ]
 theme_mode_changed = []
 wallpaper_changed = [
     "sh -c 'ln -sfn \"$(noctalia msg wallpaper-get)\" ~/.local/state/noctalia/hyprlock-wallpaper'",
-    "sh -c 'cp -f \"$(noctalia msg wallpaper-get)\" /usr/share/sddm/themes/caelestia-fab/assets/background.jpg'"
+    "sh -c 'cp -f \"$(noctalia msg wallpaper-get)\" /usr/share/sddm/themes/sddm-custom/assets/background.jpg'"
 ]
 wifi_disabled = []
 wifi_enabled = []
