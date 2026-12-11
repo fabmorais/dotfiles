@@ -279,6 +279,21 @@ cmd_install() {
 
     # 5. Home dotfiles
     [[ -f "$DOTFILES/zshrc" ]] && deploy_file "$DOTFILES/zshrc" "$HOME/.zshrc"
+
+    # oh-my-zsh + the custom plugins zshrc lists (clone only when missing)
+    local omz="$HOME/.oh-my-zsh" plugin url
+    if [[ ! -d "$omz" ]]; then
+        git clone --depth 1 https://github.com/ohmyzsh/ohmyzsh.git "$omz" ||
+            echo "warning: oh-my-zsh clone failed" >&2
+    fi
+    for url in https://github.com/chrissicool/zsh-256color \
+        https://github.com/zsh-users/zsh-autosuggestions \
+        https://github.com/zsh-users/zsh-syntax-highlighting; do
+        plugin="$omz/custom/plugins/$(basename "$url")"
+        if [[ -d "$omz" && ! -d "$plugin" ]]; then
+            git clone --depth 1 "$url" "$plugin" || echo "warning: $url clone failed" >&2
+        fi
+    done
     [[ -f "$DOTFILES/tmux.conf" ]] && deploy_file "$DOTFILES/tmux.conf" "$HOME/.tmux.conf"
 
     # tmux: skins in ~/.tmux/conf; the palette (themes/current_theme.conf) is
