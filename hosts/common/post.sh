@@ -27,3 +27,10 @@ fi
 if ! cmp -s "$DOTFILES/sddm/theme.conf" /etc/sddm.conf.d/theme.conf; then
     sudo install -D -m 644 "$DOTFILES/sddm/theme.conf" /etc/sddm.conf.d/theme.conf
 fi
+
+# Firefox prefs as default prefs (every profile, no profile path needed). Symlink:
+# edits in the repo apply on the next Firefox start. pacman leaves the extra file alone.
+FF_PREFS=/usr/lib/firefox/browser/defaults/preferences
+if [[ -d "$FF_PREFS" && "$(readlink "$FF_PREFS/dotfiles.js")" != "$DOTFILES/firefox/prefs.js" ]]; then
+    sudo ln -sfn "$DOTFILES/firefox/prefs.js" "$FF_PREFS/dotfiles.js"
+fi
