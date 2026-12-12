@@ -1,3 +1,7 @@
 .DS_Store
 config/hypr/noctalia.lua
 config/hypr/hyprlock-colors.conf
+# Claude Code session dirs created inside linked config dirs
+.claude/
+# Backups apps leave next to their config
+*.bak-*

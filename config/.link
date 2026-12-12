@@ -1,0 +1,4 @@
+# config/ dirs listed here are symlinked into ~/.config instead of copied:
+# apps that rewrite their own config (Noctalia settings UI) or that I edit live.
+hypr
+noctalia

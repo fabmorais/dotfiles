@@ -26,6 +26,7 @@ set -euo pipefail
 DOTFILES="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
 PRIVATE="${DOTFILES_PRIVATE:-$HOME/.dotfiles-private}"
 NVIM_REPO="https://github.com/fabmorais/nvim.git"
+WALLPAPER_REPO="https://github.com/mylinuxforwork/wallpaper.git"
 HOST="${SETUP_HOST:-$(tr '[:upper:]' '[:lower:]' </etc/hostname)}"
 MODULES="base" # set by choose_setup
 
@@ -264,11 +265,39 @@ cmd_install() {
         echo "Cloning nvim repo..."
         git clone "$NVIM_REPO" "$HOME/.config/nvim" || echo "warning: nvim clone failed" >&2
     fi
+    # Wallpapers (Noctalia points at ~/Pictures/Wallpapers). Shallow: images only, no history.
+    if [[ -n "$WALLPAPER_REPO" && ! -d "$HOME/Pictures/Wallpapers" ]]; then
+        echo "Cloning wallpapers..."
+        git clone --depth 1 "$WALLPAPER_REPO" "$HOME/Pictures/Wallpapers" ||
+            echo "warning: wallpaper clone failed" >&2
+    fi
 
     # 4. config/* → ~/.config/*
+    # Dirs listed in config/.link are symlinked (apps that rewrite their own config,
+    # e.g. Noctalia's settings UI: changes land in the repo and show up in git diff).
+    # A real dir already there is moved aside to <name>.bak-setup first.
+    deploy_link() {
+        local src="${1%/}" dst="$2"
+        if [[ "$(readlink "$dst")" == "$src" ]]; then return; fi
+        if [[ -L "$dst" ]]; then
+            rm "$dst"
+        elif [[ -e "$dst" ]]; then
+            mv "$dst" "$dst.bak-setup"
+            echo "Moved existing $dst to $dst.bak-setup"
+        fi
+        ln -s "$src" "$dst"
+    }
+    local linked=""
+    if [[ -f "$DOTFILES/config/.link" ]]; then linked=" $(read_list "$DOTFILES/config/.link" | xargs) "; fi
+
     # Public first, then the private overlay (same layout, e.g. config/atuin)
     for dir in "$DOTFILES"/config/*/ "$PRIVATE"/config/*/; do
-        deploy_dir "$dir" "$HOME/.config/$(basename "$dir")"
+        name=$(basename "$dir")
+        if [[ $dir == "$DOTFILES"/* && $linked == *" $name "* ]]; then
+            deploy_link "$dir" "$HOME/.config/$name"
+        else
+            deploy_dir "$dir" "$HOME/.config/$name"
+        fi
     done
     # Loose files (e.g. starship.toml) are seeds: only when missing, since
     # Noctalia's color templates regenerate some of them afterwards
