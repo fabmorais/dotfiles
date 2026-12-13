@@ -1,0 +1,33 @@
+#!/usr/bin/env bash
+# Point nvim's colorschemes-config/default.lua at the real colorscheme matching the
+# active Noctalia palette (run by the colors_changed hook in ~/.config/noctalia/config.toml).
+# Running nvims pick it up live: init.lua watches colorschemes-config/ for default.lua.
+# Palettes without a native nvim theme (Noctalia, wallpaper, community) use base16
+# (noctalia.lua, fed by the neovim community template).
+set -eu
+
+dir="$HOME/.config/nvim/lua/colorschemes-config"
+
+# "builtin Tokyo-Night" -> "tokyonight"; "builtin Rosé Pine" -> "rosepine"
+read -r source name <<<"$(noctalia msg color-scheme-get 2>/dev/null || echo "none none")"
+key=$(printf '%s' "$name" | iconv -f utf-8 -t ascii//TRANSLIT 2>/dev/null | tr -cd '[:alnum:]' | tr '[:upper:]' '[:lower:]')
+
+target=noctalia
+if [ "$source" = builtin ]; then
+    case "$key" in
+        catppuccin) target=catppuccin ;;
+        dracula) target=dracula ;;
+        gruvbox) target=gruvbox ;;
+        nord) target=nordic ;;
+        rosepine) target=rosepine ;;
+        tokyonight) target=tokyonight ;;
+        kanagawa) target=kanagawa ;;
+        eldritch) target=eldritch ;;
+        ayu) target=ayu ;;
+    esac
+fi
+
+[ -f "$dir/$target.lua" ] || target=noctalia
+[ "$(readlink "$dir/default.lua" 2>/dev/null)" = "$target.lua" ] && exit 0
+ln -sfn "$target.lua" "$dir/default.lua"
+echo "noctalia-nvim-theme: $source/$name -> $target.lua"
