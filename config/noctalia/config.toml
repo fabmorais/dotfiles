@@ -228,7 +228,7 @@ pre_action_fade_seconds = 2.0
     action = "lock_and_suspend"
     command = ""
     enabled = true
-    locked_timeout = 0.0
+    locked_timeout = 600.0
     resume_command = ""
     timeout = 900.0
 
@@ -236,7 +236,7 @@ pre_action_fade_seconds = 2.0
     action = "screen_off"
     command = ""
     enabled = true
-    locked_timeout = 0.0
+    locked_timeout = 180.0
     resume_command = ""
     timeout = 480.0
 
