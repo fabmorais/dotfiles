@@ -1,3 +1,0 @@
-# Wake from s2idle when the USB switch hands the hubs back to Tyr (connect on a root port).
-# Only the xHCI where the switch is plugged (07:00.4); the dock's controller (08:00.4) flaps.
-ACTION=="add", SUBSYSTEM=="usb", KERNEL=="usb[0-9]*", KERNELS=="0000:07:00.4", ATTR{power/wakeup}="enabled"
