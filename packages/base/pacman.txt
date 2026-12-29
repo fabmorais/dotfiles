@@ -131,6 +131,7 @@ seahorse
 slurp
 solaar
 spectacle
+spotify
 starship
 sway-audio-idle-inhibit-git
 syncthing

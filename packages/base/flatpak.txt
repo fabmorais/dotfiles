@@ -3,3 +3,4 @@
 com.github.tchx84.Flatseal
 io.missioncenter.MissionCenter
 org.gnome.Calculator
+org.qbittorrent.qBittorrent

@@ -47,7 +47,6 @@ rustdesk-bin
 scrcpy
 signal-desktop
 spicetify-cli
-spotify
 sshfs
 syncthing-gtk
 system-config-printer

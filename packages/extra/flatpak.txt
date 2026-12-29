@@ -12,5 +12,4 @@ org.ferdium.Ferdium
 org.gnome.clocks
 org.gnome.NetworkDisplays
 org.gnome.SimpleScan
-org.qbittorrent.qBittorrent
 org.telegram.desktop
