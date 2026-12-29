@@ -38,14 +38,14 @@ hl.on("hyprland.start", function()
 	hl.exec_cmd("sleep 3 && opensnitch-ui")
 
 	-- Solaar must stay running: the kernel (hid-logitech-hidpp) re-enables the
-	-- G903 hi-res wheel on every receiver reconnect, which makes the wheel send
+	-- mouse hi-res wheel on every receiver reconnect, which makes the wheel send
 	-- reverse 1/8 ticks (scroll "bounce"). Solaar re-applies Scroll Wheel
 	-- Resolution OFF each time. Delayed like opensnitch-ui for the tray.
 	hl.exec_cmd("sleep 3 && solaar --window=hide")
 
-	-- Noctalia never re-probes DDC after resume (Samsung slider vanishes); restart
+	-- Noctalia never re-probes DDC after resume (monitor brightness slider vanishes); restart
 	-- it once the monitor answers DDC again.
-	-- Still needed (checked 2026-12-01): after suspends >1h the Samsung misses DDC
+	-- Still needed (checked 2026-12-01): after suspends >1h the monitor misses DDC
 	-- right after resume ~50% of the time (0 of 49 under 5 min), and Noctalia's
 	-- single 1 s retry falls in the same window.
 	hl.exec_cmd("$HOME/.local/bin/noctalia-ddc-resume")

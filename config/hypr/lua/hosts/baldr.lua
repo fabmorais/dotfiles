@@ -1,4 +1,4 @@
--- Baldr (desktop, RX 9070 XT): single Samsung Odyssey G5 ultrawide over DisplayPort.
+-- Baldr (desktop): single ultrawide over DisplayPort.
 -- Loaded by monitors.lua instead of the Tyr laptop layout.
 -- Empty output = any monitor (the DP port name depends on the GPU connector).
 hl.monitor({
@@ -6,6 +6,7 @@ hl.monitor({
 	mode = "3440x1440@165",
 	position = "0x0",
 	scale = "1",
+	vrr = 2, -- FreeSync in fullscreen only (VA panels flicker with VRR on the desktop)
 })
 
 -- Globals the Tyr layout exports (keybinds.lua, Noctalia AC hooks). No panel,

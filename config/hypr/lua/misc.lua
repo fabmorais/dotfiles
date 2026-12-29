@@ -12,6 +12,6 @@ hl.config({
 	},
 
 	render = {
-		cm_auto_hdr = 0, -- no auto HDR/colorspace switch in fullscreen: Samsung DP-3 (SDR-only EDID) blanks on mode change
+		cm_auto_hdr = 0, -- no auto HDR/colorspace switch in fullscreen: the external monitor (SDR-only EDID) blanks on mode change
 	},
 })
