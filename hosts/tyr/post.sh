@@ -6,6 +6,7 @@ set -euo pipefail
 # udev rules (copied, not symlinked: udev reads /etc/udev/rules.d before /home is mounted)
 changed=0
 for rule in "$DOTFILES"/hosts/tyr/udev/*.rules; do
+    [[ -e "$rule" ]] || continue
     dest="/etc/udev/rules.d/${rule##*/}"
     if ! cmp -s "$rule" "$dest"; then
         sudo install -m 644 "$rule" "$dest"

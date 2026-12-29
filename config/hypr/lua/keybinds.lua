@@ -159,19 +159,34 @@ hl.bind("XF86MonBrightnessUp", hl.dsp.exec_cmd("noctalia msg brightness-up"), { 
 hl.bind("XF86MonBrightnessDown", hl.dsp.exec_cmd("noctalia msg brightness-down"), { repeating = true })
 
 -- ─── Hardware events (lid + monitor hotplug) ───────────────────────────
--- Lid: clamshell with the ultrawide connected, suspend otherwise.
+-- Lid: clamshell with the ultrawide connected; on AC without it, only blank
+-- the panel (Tyr stays reachable over ssh while the monitor shows Baldr);
+-- on battery without it, suspend.
 -- apply_monitor_layout() reads the lid state from ACPI itself, so the panel
 -- stays off across DP-3 hotplug / AC changes / reloads. Monitor hotplug is
 -- handled by the monitor.added/removed hooks in monitors.lua (`switch:` only
 -- matches input switch devices, never outputs).
+local function panel_dpms(action)
+	-- DPMS straight from a bind is undefined behavior: defer it (wiki)
+	hl.timer(function()
+		for _, out in ipairs({ "eDP-1", "eDP-2" }) do
+			if has_monitor_output(out) then
+				hl.dispatch(hl.dsp.dpms({ action = action, monitor = out }))
+			end
+		end
+	end, { timeout = 500, type = "oneshot" })
+end
 hl.bind("switch:on:Lid Switch", function()
 	if has_external_output() then
 		apply_monitor_layout()
+	elseif on_ac_power and on_ac_power() then
+		panel_dpms("off")
 	else
 		hl.exec_cmd("noctalia msg session lock-and-suspend")
 	end
 end, { locked = true })
 hl.bind("switch:off:Lid Switch", function()
+	panel_dpms("on")
 	apply_monitor_layout()
 end, { locked = true })
 

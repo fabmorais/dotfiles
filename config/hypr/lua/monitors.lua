@@ -132,6 +132,8 @@ apply_layout()
 apply_monitor_layout = apply_layout
 -- Globals so keybinds.lua can check for the ultrawide on lid close
 has_monitor_output = has_output
+-- Global so the lid bind keeps Tyr awake on AC (ssh sessions from Baldr)
+on_ac_power = on_ac
 has_external_output = function()
 	return external_output() ~= nil
 end
